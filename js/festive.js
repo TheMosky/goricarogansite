@@ -21,12 +21,12 @@
   $$('.pr[data-deal-price]').forEach((li) => {
     const v = $('.pr__v', li); if (!v || li.dataset.dealDone) return;
     li.dataset.dealDone = '1';
-    const was = v.textContent.trim();
+    const was = v.textContent.trim(), only = li.hasAttribute('data-deal-only'); // deal-only = a package with no regular price
     v.innerHTML = '';
-    const s = d.createElement('s'); s.className = 'pr__was'; s.textContent = was;
     const b = d.createElement('b'); b.className = 'pr__deal'; b.textContent = li.dataset.dealPrice;
-    v.append(s, ' ', b);
-    const tag = d.createElement('span'); tag.className = 'pr__b pr__b--deal'; tag.textContent = 'Akcija';
+    if (!only) { const s = d.createElement('s'); s.className = 'pr__was'; s.textContent = was; v.append(s, ' '); }
+    v.append(b);
+    const tag = d.createElement('span'); tag.className = 'pr__b pr__b--deal'; tag.textContent = only ? 'Paket' : 'Akcija';
     $('.pr__n', li).after(tag);
   });
 
