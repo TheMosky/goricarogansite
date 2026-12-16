@@ -26,7 +26,7 @@
         return new Date(timestamp).toLocaleDateString('sr-RS', { day: '2-digit', month: 'long', year: 'numeric' });
       } catch (e) {}
     }
-    return 'Poliklinika Pekić';
+    return 'Dr Gorica Rogan Opačić';
   }
 
   fetch('assets/instagram.json', { cache: 'no-cache' })
@@ -45,7 +45,7 @@
         var img = document.createElement('img');
         img.src = p.image;
         img.loading = 'lazy';
-        img.alt = cap || 'Rad — Poliklinika Pekić';
+        img.alt = cap || 'Rad — dr Gorica Rogan Opačić';
         img.onerror = function () { fig.style.display = 'none'; };
 
         var figc = document.createElement('figcaption');

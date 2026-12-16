@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Dr Gorica Rogan Opačić — Estetska medicina · Poliklinika Pekić</title>
+  <title>Dr Gorica Rogan Opačić — Estetska medicina · Beograd i Novi Sad</title>
   <meta name="description" content="Umetnost prirodne lepote. Dr Gorica Rogan Opačić — specijalista plastične, rekonstruktivne i estetske hirurgije. Hijaluronski fileri, mezoterapija, korekcija bora. Beograd i Novi Sad." />
   <link rel="canonical" href="https://drgoricarogan.com/" />
   <meta name="theme-color" content="#140a10" />
+  <script>(function(){var h=document.documentElement,q=location.search.match(/[?&]festive=([01])/),n=new Date(),m=n.getMonth()+1,on=m===12||(m===1&&n.getDate()<=15);if(q)on=q[1]==='1';if(on)h.classList.add('is-festive')})()</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ready)document.documentElement.classList.remove('js')},6000)</script>
 
   <link rel="preload" as="image" href="assets/film/poster.webp?v=903ec015" media="(orientation: landscape)" />
   <link rel="preload" as="image" href="assets/film/poster-m.webp?v=903ec015" media="(orientation: portrait)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=21" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1216'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' font-style='italic' fill='%23be6e52' text-anchor='middle'%3Eg%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 
-  <!-- PRELOADER: pravi napredak učitavanja prvih kadrova filma -->
+  <!-- PRELOADER: real loading progress of the first film frames -->
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__mark">Poliklinika&nbsp;<i>Pekić</i></div>
+    <div class="loader__mark">Gorica Rogan&nbsp;<i>Opačić</i></div>
+    <div class="loader__greet festive-only">Srećni praznici</div>
     <div class="loader__bar"><span id="loaderBar"></span></div>
     <div class="loader__pct"><span id="loaderNum">0</span>%</div>
   </div>
@@ -60,7 +62,7 @@
   </div>
 
   <main id="top">
-    <!-- FILM kroz ceo sajt: sticky platno iza svih poglavlja; data-frame = ključni kadar filma kad je sekcija na sredini ekrana -->
+    <!-- FILM through the whole site: sticky canvas behind every chapter; data-frame = key film frame when the section is mid-screen -->
     <div class="film" id="film" data-path="assets/film/" data-ver="903ec015" data-frames="200" data-mframes="200" data-hd="0">
       <div class="film__stage" aria-hidden="true">
         <picture>
@@ -70,6 +72,7 @@
         <canvas class="film__canvas"></canvas>
         <div class="film__shade"></div>
         <div class="film__dim" id="filmDim"></div>
+        <canvas class="film__snow festive-only" id="festiveSnow"></canvas>
         <div class="film__hud">
           <span class="film__chap" id="filmChap"><b>00</b><span>Ritual lepote</span></span>
           <span class="film__line"><i id="filmProg"></i></span>
@@ -79,9 +82,10 @@
       <div class="film__flow">
 
         <!-- 00 · HERO -->
-        <section class="ch ch--hero" id="hero" data-frame="0" data-dim=".04" data-chap="00|Ritual lepote">
+        <section class="ch ch--hero" id="hero" data-frame="0" data-dim=".04" data-chap="00|Ritual lepote" data-chap-festive="✦|Srećni praznici">
           <div class="hero__inner">
-            <p class="hero__kick"><span>Poliklinika Pekić</span><em aria-hidden="true"></em><span>Beograd &amp; Novi Sad</span></p>
+            <p class="hero__kick"><span>Estetska medicina</span><em aria-hidden="true"></em><span>Beograd &amp; Novi Sad</span></p>
+            <p class="hero__greet festive-only"><i aria-hidden="true">✦</i><span>Srećni praznici i uspešna <span data-festive-year>2027</span>.</span><i aria-hidden="true">✦</i></p>
             <h1 class="hero__title" aria-label="Umetnost prirodne lepote.">
               <span class="line"><span class="w">Umetnost</span></span>
               <span class="line"><span class="w">prirodne</span></span>
@@ -91,7 +95,8 @@
               <p class="hero__lead">Dr Gorica Rogan Opačić — specijalista plastične, rekonstruktivne i estetske hirurgije. Suptilno, bezbedno i uvek u skladu sa vama.</p>
               <div class="hero__actions">
                 <a href="#kontakt" class="btn btn--light"><span>Zakažite konsultaciju</span></a>
-                <a href="#tretmani" class="link-arw">Istražite tretmane <i aria-hidden="true">↘</i></a>
+                <a href="#tretmani" class="link-arw festive-hide">Istražite tretmane <i aria-hidden="true">↘</i></a>
+                <a href="#akcija" class="link-arw link-arw--gold festive-only">Novogodišnja akcija <i aria-hidden="true">✦</i></a>
               </div>
             </div>
           </div>
@@ -103,13 +108,75 @@
 
         <!-- MARQUEE -->
         <div class="strip" aria-hidden="true">
-          <div class="strip__row" data-marquee>
+          <div class="strip__row festive-only" data-marquee>
+            <span>Novogodišnja akcija</span><b>✦</b><span>Srećni praznici</span><b>✦</b><span>Srećna Nova <span data-festive-year>2027</span></span><b>✦</b><span>Lepi i zadovoljni sobom</span><b>✦</b>
+            <span>Novogodišnja akcija</span><b>✦</b><span>Srećni praznici</span><b>✦</b><span>Srećna Nova <span data-festive-year>2027</span></span><b>✦</b><span>Lepi i zadovoljni sobom</span><b>✦</b>
+          </div>
+          <div class="strip__row festive-hide" data-marquee>
             <span>Lepi i zadovoljni sobom</span><b>✳</b><span>Prirodni rezultati</span><b>✳</b><span>Registrovani materijali</span><b>✳</b><span>Individualni pristup</span><b>✳</b>
             <span>Lepi i zadovoljni sobom</span><b>✳</b><span>Prirodni rezultati</span><b>✳</b><span>Registrovani materijali</span><b>✳</b><span>Individualni pristup</span><b>✳</b>
           </div>
         </div>
 
-        <!-- 01 · O NAMA -->
+        <!-- NEW YEAR DEAL (festive only) -->
+        <section class="ch ch--deal festive-only" id="akcija" data-frame="12" data-dim=".46" data-chap="✦|Novogodišnja akcija">
+          <div class="deal">
+            <header class="deal__head">
+              <span class="idx deal__idx" data-reveal>(✦) — Praznična ponuda</span>
+              <h2 class="deal__title" data-reveal><span class="deal__caps">Novogodišnja</span><span class="deal__script">Akcija</span></h2>
+              <p class="deal__lead" data-reveal>Novogodišnji paketi omiljenih tretmana po prazničnim cenama. Izaberite svoj — mi pronalazimo termin.</p>
+            </header>
+            <div class="deal__hang">
+            <ul class="deal__pkgs">
+              <li class="orn orn--pkg orn--1" data-deal="Radiant 1 ml" data-price="21.000">
+                <span class="orn__string" aria-hidden="true"></span>
+                <button class="orn__ball" type="button" aria-label="Radiant 1 ml — 21.000 RSD, zakažite">
+                  <img class="orn__img" src="assets/img/festive-orn-1.webp?v=2" alt="" width="720" height="914" loading="lazy" decoding="async">
+                  <span class="orn__body"><span class="orn__name">Radiant</span><span class="orn__size">1 ml</span><span class="orn__rule" aria-hidden="true"></span><span class="orn__price">21.000</span><span class="orn__cur">RSD</span></span>
+                </button>
+                <span class="orn__was">umesto 23.500</span>
+              </li>
+              <li class="orn orn--pkg orn--2" data-deal="Teosyal (RHA Kiss) 0,7 ml" data-price="20.000">
+                <span class="orn__string" aria-hidden="true"></span>
+                <button class="orn__ball" type="button" aria-label="Teosyal (RHA Kiss) 0,7 ml — 20.000 RSD, zakažite">
+                  <img class="orn__img" src="assets/img/festive-orn-2.webp?v=2" alt="" width="720" height="914" loading="lazy" decoding="async">
+                  <span class="orn__body"><span class="orn__name">Teosyal</span><span class="orn__size">0,7 ml</span><span class="orn__rule" aria-hidden="true"></span><span class="orn__price">20.000</span><span class="orn__cur">RSD</span></span>
+                </button>
+                <span class="orn__was">umesto 21.000</span>
+              </li>
+              <li class="orn orn--pkg orn--3" data-deal="Botoks — 3 regije" data-price="26.000">
+                <span class="orn__string" aria-hidden="true"></span>
+                <button class="orn__ball" type="button" aria-label="Botoks — 3 regije — 26.000 RSD, zakažite">
+                  <img class="orn__img" src="assets/img/festive-orn-3.webp?v=2" alt="" width="720" height="914" loading="lazy" decoding="async">
+                  <span class="orn__body"><span class="orn__name">Botoks</span><span class="orn__size">3 regije</span><span class="orn__rule" aria-hidden="true"></span><span class="orn__price">26.000</span><span class="orn__cur">RSD</span></span>
+                </button>
+                <span class="orn__was">umesto 28.000</span>
+              </li>
+            </ul>
+            <ul class="deal__tree">
+              <li class="orn orn--4" data-deal="Aquashine" data-price="18.000">
+                <span class="orn__string" aria-hidden="true"></span>
+                <button class="orn__ball" type="button" aria-label="Aquashine — 18.000 RSD, zakažite">
+                  <img class="orn__img" src="assets/img/festive-orn-4.webp?v=2" alt="" width="460" height="584" loading="lazy" decoding="async">
+                  <span class="orn__body"><span class="orn__name">Aquashine</span><span class="orn__rule" aria-hidden="true"></span><span class="orn__price">18.000</span><span class="orn__cur">RSD</span></span>
+                </button>
+                <span class="orn__was">umesto 21.000</span>
+              </li>
+              <li class="orn orn--5" data-deal="Long Lasting (LOLA)" data-price="21.000">
+                <span class="orn__string" aria-hidden="true"></span>
+                <button class="orn__ball" type="button" aria-label="Long Lasting (LOLA) — 21.000 RSD, zakažite">
+                  <img class="orn__img" src="assets/img/festive-orn-5.webp?v=2" alt="" width="460" height="584" loading="lazy" decoding="async">
+                  <span class="orn__body"><span class="orn__name">Lola</span><span class="orn__rule" aria-hidden="true"></span><span class="orn__price">21.000</span><span class="orn__cur">RSD</span></span>
+                </button>
+                <span class="orn__was">umesto 25.000</span>
+              </li>
+            </ul>
+            </div>
+            <p class="deal__note" data-reveal>Akcijske cene su u dinarima (RSD). Kliknite na tretman i pošaljite upit — javljamo se u najkraćem roku.</p>
+          </div>
+        </section>
+
+        <!-- 01 · ABOUT -->
         <section class="ch" id="o-nama" data-frame="25" data-dim=".2" data-chap="01|O nama">
           <div class="panel about" data-panel>
             <span class="idx" data-reveal>(01) — O nama</span>
@@ -135,7 +202,7 @@
           </div>
         </section>
 
-        <!-- FILOZOFIJA: citat zakačen na ekranu dok kap pada i udara -->
+        <!-- PHILOSOPHY: quote pinned on screen while the drop falls and lands -->
         <section class="ch ch--statement" id="filozofija" data-frame="88" data-dim=".48" data-chap="—|Filozofija">
           <div class="statement__pin">
             <div class="statement__in">
@@ -146,7 +213,7 @@
           </div>
         </section>
 
-        <!-- 02 · TRETMANI -->
+        <!-- 02 · TREATMENTS -->
         <section class="ch" id="tretmani" data-frame="118" data-dim=".3" data-chap="02|Tretmani">
           <div class="panel panel--dark work" data-panel>
             <div class="sec-head">
@@ -166,15 +233,17 @@
           </div>
         </section>
 
-        <!-- INTERLUDIJ: film diše -->
-        <section class="ch ch--interlude" id="rezultati" data-frame="145" data-dim=".14" data-chap="✦|Prirodni rezultati">
+        <!-- INTERLUDE: the film breathes -->
+        <section class="ch ch--interlude" id="rezultati" data-frame="145" data-dim=".14" data-chap="✦|Prirodni rezultati" data-chap-festive="✦|Najlepša verzija sebe">
           <div class="interlude__in">
-            <h2 class="interlude__t"><span class="ln">Prirodni</span> <span class="ln"><em>rezultati.</em></span></h2>
-            <p class="interlude__s">Registrovani materijali · Individualni pristup</p>
+            <h2 class="interlude__t festive-hide"><span class="ln">Prirodni</span> <span class="ln"><em>rezultati.</em></span></h2>
+            <p class="interlude__s festive-hide">Registrovani materijali · Individualni pristup</p>
+            <h2 class="interlude__t festive-only"><span class="ln">Najlepša</span> <span class="ln">verzija sebe</span> <span class="ln"><em class="gold">u <span data-festive-year>2027</span>.</em></span></h2>
+            <p class="interlude__s festive-only">Prirodni rezultati · Registrovani materijali · Individualni pristup</p>
           </div>
         </section>
 
-        <!-- GALERIJA -->
+        <!-- GALLERY -->
         <section class="ch" id="galerija" data-frame="158" data-dim=".3" data-chap="✦|U fokusu">
           <div class="panel gallery" data-panel>
             <div class="sec-head">
@@ -194,8 +263,8 @@
           </div>
         </section>
 
-        <!-- PONUDA -->
-        <section class="ch" id="ponuda" data-frame="168" data-dim=".3" data-chap="★|Ponuda meseca">
+        <!-- OFFER -->
+        <section class="ch festive-hide" id="ponuda" data-frame="168" data-dim=".3" data-chap="★|Ponuda meseca">
           <div class="panel panel--wine offer" data-panel>
             <div class="offer__inner">
               <span class="idx" data-reveal>(★) — Ponuda meseca</span>
@@ -207,7 +276,7 @@
           </div>
         </section>
 
-        <!-- 03 · CENOVNIK -->
+        <!-- 03 · PRICE LIST -->
         <section class="ch" id="cenovnik" data-frame="177" data-dim=".3" data-chap="03|Cenovnik">
           <div class="panel price" data-panel>
             <div class="sec-head">
@@ -218,31 +287,32 @@
               <button class="price__f is-on" data-f="all">Sve</button>
               <button class="price__f" data-f="botoks">Botoks</button>
               <button class="price__f" data-f="fileri">Fileri</button>
-              <button class="price__f" data-f="booster">Skin boosteri</button>
+              <button class="price__f" data-f="booster">Skinboosteri</button>
+              <button class="price__f price__f--deal festive-only" data-f="deal">✦ Akcija</button>
             </div>
             <ul class="price__list" data-stagger>
               <li class="pr pr--always" data-cat="all"><span class="pr__n">Konsultacija</span><span class="pr__dot"></span><span class="pr__v">3.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Botoks — 1 regija</span><span class="pr__dot"></span><span class="pr__v">16.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Botoks — 2 regije</span><span class="pr__dot"></span><span class="pr__v">22.000</span></li>
-              <li class="pr" data-cat="botoks"><span class="pr__n">Botoks — 3 regije</span><span class="pr__dot"></span><span class="pr__v">28.000</span></li>
+              <li class="pr" data-deal-price="26.000" data-cat="botoks"><span class="pr__n">Botoks — 3 regije</span><span class="pr__dot"></span><span class="pr__v">28.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Botoks brade</span><span class="pr__dot"></span><span class="pr__v">7.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Botoks masetera</span><span class="pr__dot"></span><span class="pr__v">30.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Botoks vrata</span><span class="pr__dot"></span><span class="pr__v">30.000</span></li>
               <li class="pr" data-cat="botoks"><span class="pr__n">Hiperhidroza (prekomerno znojenje)</span><span class="pr__dot"></span><span class="pr__v">35.000–40.000</span></li>
               <li class="pr" data-cat="fileri"><span class="pr__n">Belotero 1 ml</span><span class="pr__dot"></span><span class="pr__v">28.000</span></li>
               <li class="pr" data-cat="fileri"><span class="pr__n">Teosyal (RHA3) 1 ml</span><span class="pr__dot"></span><span class="pr__v">28.000</span></li>
-              <li class="pr" data-cat="fileri"><span class="pr__n">Teosyal (RHA Kiss) 0,7 ml</span><span class="pr__b">usne</span><span class="pr__dot"></span><span class="pr__v">21.000</span></li>
-              <li class="pr" data-cat="fileri"><span class="pr__n">Radiant 1 ml</span><span class="pr__dot"></span><span class="pr__v">23.500</span></li>
+              <li class="pr" data-deal-price="20.000" data-cat="fileri"><span class="pr__n">Teosyal (RHA Kiss) 0,7 ml</span><span class="pr__b">usne</span><span class="pr__dot"></span><span class="pr__v">21.000</span></li>
+              <li class="pr" data-deal-price="21.000" data-cat="fileri"><span class="pr__n">Radiant 1 ml</span><span class="pr__dot"></span><span class="pr__v">23.500</span></li>
               <li class="pr" data-cat="booster"><span class="pr__n">Crystal</span><span class="pr__dot"></span><span class="pr__v">18.000</span></li>
-              <li class="pr" data-cat="booster"><span class="pr__n">Aquashine</span><span class="pr__dot"></span><span class="pr__v">21.000</span></li>
-              <li class="pr" data-cat="booster"><span class="pr__n">Long Lasting (LOLA)</span><span class="pr__dot"></span><span class="pr__v">25.000</span></li>
+              <li class="pr" data-deal-price="18.000" data-cat="booster"><span class="pr__n">Aquashine</span><span class="pr__dot"></span><span class="pr__v">21.000</span></li>
+              <li class="pr" data-deal-price="21.000" data-cat="booster"><span class="pr__n">Long Lasting (LOLA)</span><span class="pr__dot"></span><span class="pr__v">25.000</span></li>
               <li class="pr" data-cat="booster"><span class="pr__n">PRP („vampirski" tretman)</span><span class="pr__dot"></span><span class="pr__v">21.000</span></li>
             </ul>
             <p class="price__note" data-reveal>* Sve cene su u dinarima (RSD). Konačan plan i cena tretmana definišu se na konsultaciji, prema individualnim potrebama.</p>
           </div>
         </section>
 
-        <!-- 04 · PITANJA -->
+        <!-- 04 · FAQ -->
         <section class="ch" id="pitanja" data-frame="186" data-dim=".3" data-chap="04|Pitanja">
           <div class="panel panel--dark faq" data-panel>
             <div class="sec-head">
@@ -259,14 +329,16 @@
           </div>
         </section>
 
-        <!-- INTERLUDIJ: završni sjaj -->
-        <section class="ch ch--interlude is-left" id="zadovoljni" data-frame="196" data-dim=".1" data-chap="✳|Lepi i zadovoljni sobom">
+        <!-- INTERLUDE: closing glow -->
+        <section class="ch ch--interlude is-left" id="zadovoljni" data-frame="196" data-dim=".1" data-chap="✳|Lepi i zadovoljni sobom" data-chap-festive="✦|Srećna Nova godina">
           <div class="interlude__in">
-            <h2 class="interlude__t"><span class="ln">Lepi i</span> <span class="ln">zadovoljni</span> <span class="ln"><em>sobom.</em></span></h2>
+            <h2 class="interlude__t festive-hide"><span class="ln">Lepi i</span> <span class="ln">zadovoljni</span> <span class="ln"><em>sobom.</em></span></h2>
+            <h2 class="interlude__t festive-only"><span class="ln">Srećna</span> <span class="ln">Nova</span> <span class="ln"><em class="gold"><span data-festive-year>2027</span>.</em></span></h2>
+            <p class="interlude__s festive-only">Lepi i zadovoljni sobom — i u novoj godini.</p>
           </div>
         </section>
 
-        <!-- 05 · KONTAKT -->
+        <!-- 05 · CONTACT -->
         <section class="ch" id="kontakt" data-frame="199" data-dim=".3" data-chap="05|Kontakt">
           <div class="panel contact" data-panel>
             <div class="contact__grid">
@@ -298,7 +370,7 @@
                       <option>Mezoterapija / Biorevitalizacija</option><option>Korekcija bora</option>
                       <option>Lipoliza</option><option>„Vampirski" tretman (PRP)</option>
                       <option>Mezoniti</option><option>Botoks</option>
-                      <option>Prekomerno znojenje / hiperhidroza</option><option>Skin booster</option><option>Konsultacija</option>
+                      <option>Prekomerno znojenje / hiperhidroza</option><option>Skinbooster</option><option>Konsultacija</option>
                     </select>
                   </div>
                   <div class="fld"><textarea id="msg" name="msg" rows="2" placeholder=" "></textarea><label for="msg">Poruka (neobavezno)</label></div>
@@ -316,9 +388,9 @@
   </main>
 
   <footer class="foot">
-    <div class="foot__big"><div class="foot__row" data-marquee><span>Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✳&nbsp;</span><span>Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✳&nbsp;</span></div></div>
+    <div class="foot__big"><div class="foot__row festive-only" data-marquee><span>Srećna&nbsp;Nova&nbsp;<span data-festive-year>2027</span>&nbsp;✦&nbsp;Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✦&nbsp;</span><span>Srećna&nbsp;Nova&nbsp;<span data-festive-year>2027</span>&nbsp;✦&nbsp;Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✦&nbsp;</span></div><div class="foot__row festive-hide" data-marquee><span>Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✳&nbsp;</span><span>Lepi&nbsp;i&nbsp;zadovoljni&nbsp;sobom&nbsp;✳&nbsp;</span></div></div>
     <div class="foot__grid">
-      <div class="foot__col"><span class="foot__k">Lokacije</span><p>Poliklinika Pekić<br><b>Beograd</b> — Bulevar Zorana Đinđića 123g<br><b>Novi Sad</b> — Grčkoškolska 3</p></div>
+      <div class="foot__col"><span class="foot__k">Lokacije</span><p><b>Beograd</b> — Bulevar Zorana Đinđića 123g<br><b>Novi Sad</b> — Grčkoškolska 3</p></div>
       <div class="foot__col"><span class="foot__k">Kontakt</span><a href="tel:+381638372533">063 / 8372533</a><a href="tel:+381658040850">065 / 8040850</a><a href="mailto:gorica.rogan@gmail.com">gorica.rogan@gmail.com</a></div>
       <div class="foot__col"><span class="foot__k">Pratite</span><a href="https://www.facebook.com/drgorica" target="_blank" rel="noopener">Facebook ↗</a><a href="https://instagram.com/dr_gorica_rogan_opacic" target="_blank" rel="noopener">Instagram ↗</a></div>
       <div class="foot__col"><span class="foot__k">Radno vreme</span><p>Pon–Pet 09–20<br>Subota 09–15<br>Nedelja zatvoreno</p></div>
@@ -331,7 +403,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=8"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/festive.js?v=4"></script>
   <script src="assets/instagram.js?v=1"></script>
 </body>
 </html>

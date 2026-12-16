@@ -1,10 +1,10 @@
-/* Dr Gorica Rogan Opačić — animirani pitch · skrol-film kroz ceo sajt
-   Film: WebP sekvenca na canvasu (po uzoru na Unikum). Skrol → kadar uz meko praćenje; kadrovi se
-   preuzimaju kao Blob i dekodiraju van glavne niti (createImageBitmap) u kliznom prozoru oko trenutnog
-   kadra, a susedni kadrovi se pretapaju → izgleda kao pravi video, i na iPhone-u.
-   Ključni trenuci filma vezani su za sekcije (data-frame: kadar kad je sekcija na sredini ekrana),
-   zatamnjenje za čitljivost takođe (data-dim). Bez GSAP-a / uz "reduce motion": sav sadržaj je odmah
-   vidljiv, a film ostaje na posteru. Dodaj ?debug na adresu za dijagnostiku. */
+/* Dr Gorica Rogan Opačić — scroll film through the whole site
+   Film: WebP sequence on a canvas. Scroll → frame with soft follow; frames are fetched as Blobs and
+   decoded off the main thread (createImageBitmap) in a sliding window around the current frame, and
+   neighbouring frames cross-fade → it looks like real video, iPhone included.
+   Key film moments are tied to sections (data-frame: the frame when the section is mid-screen), and so is
+   the darkening for legibility (data-dim). Without GSAP / with reduced motion: all content is visible at
+   once and the film stays on the poster. Add ?debug to the URL for diagnostics. */
 (function () {
   'use strict';
   const d = document, html = d.documentElement, W = window;
@@ -25,7 +25,7 @@
   let rT;
   const refreshSoon = () => { clearTimeout(rT); rT = setTimeout(() => { if (W.ScrollTrigger && !reduce) W.ScrollTrigger.refresh(); else measure(); }, 120); };
 
-  // ---------- header: providan na filmu, taman kad se skroluje, sakriva se na dole ----------
+  // ---------- header: transparent over the film, dark once scrolled, hides on scroll down ----------
   const head = $('#head');
   let lastY = scrollY, hTick = false;
   const onHead = () => {
@@ -42,7 +42,7 @@
   };
   addEventListener('scroll', onHead, { passive: true }); onHead();
 
-  // ---------- meni ----------
+  // ---------- menu ----------
   const burger = $('#burger'), menu = $('#menu');
   const setMenu = (open) => {
     if (!menu) return;
@@ -62,16 +62,16 @@
     else (id === '#top' ? W.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) : tgt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
   }));
 
-  // ---------- cenovnik: filter (konsultacija je uvek vidljiva) ----------
+  // ---------- price list: filter (the consultation is always visible) ----------
   const fBtns = $$('.price__f'), prs = $$('.pr');
   fBtns.forEach((b) => b.addEventListener('click', () => {
     const f = b.dataset.f;
     fBtns.forEach((x) => x.classList.toggle('is-on', x === b));
-    prs.forEach((p) => p.classList.toggle('hide', !p.classList.contains('pr--always') && f !== 'all' && p.dataset.cat !== f));
+    prs.forEach((p) => p.classList.toggle('hide', !p.classList.contains('pr--always') && f !== 'all' && (f === 'deal' ? !p.dataset.dealPrice : p.dataset.cat !== f)));
     refreshSoon();
   }));
 
-  // ---------- pitanja: akordeon, jedno otvoreno ----------
+  // ---------- FAQ: accordion, one open at a time ----------
   const onEnd = (el, fn) => { const h = (ev) => { if (ev.propertyName !== 'height') return; el.removeEventListener('transitionend', h); fn(); }; el.addEventListener('transitionend', h); };
   const qaClose = (it, bd) => { bd.style.height = bd.scrollHeight + 'px'; requestAnimationFrame(() => requestAnimationFrame(() => { bd.style.height = '0px'; })); onEnd(bd, () => { it.open = false; refreshSoon(); }); };
   $$('.qa').forEach((item) => {
@@ -89,7 +89,7 @@
     });
   });
 
-  // ---------- forma: otvara mejl posetioca sa popunjenim upitom ka klinici (bez spoljnog servisa) ----------
+  // ---------- form: opens the visitor's mail app with a prefilled inquiry to the clinic (no third-party service) ----------
   const form = $('#form'), ok = $('#formOk');
   if (form) form.addEventListener('submit', (e) => {
     e.preventDefault(); if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -112,7 +112,7 @@
     refreshSoon();
   });
 
-  // ---------- tretmani: slika prati kursor (samo miš); petlja radi samo dok treba ----------
+  // ---------- treatments: image follows the cursor (mouse only); the loop runs only while needed ----------
   const peek = $('#workPeek'), peekImg = $('#peekImg');
   if (peek && fine && !reduce) {
     let px = innerWidth / 2, py = innerHeight / 2, tx = px, ty = py, on = false, raf = 0;
@@ -129,7 +129,7 @@
     addEventListener('mousemove', (e) => { tx = e.clientX + 26; ty = e.clientY - 180; if (on) kick(); }, { passive: true });
   }
 
-  // ---------- citat: reči ----------
+  // ---------- quote: words ----------
   const stEl = $('[data-words]'), words = [];
   if (stEl) {
     const parts = stEl.textContent.trim().split(/\s+/); stEl.textContent = '';
@@ -137,13 +137,13 @@
   }
 
   // =====================================================================
-  // SKROL-FILM: WebP sekvenca na canvasu
+  // SCROLL FILM: WebP sequence on a canvas
   // =====================================================================
   const isPortrait = () => W.innerHeight > W.innerWidth * 1.05;
   const dimW = (im) => im.naturalWidth || im.width, dimH = (im) => im.naturalHeight || im.height;
   const hasBitmap = typeof createImageBitmap === 'function';
-  const hasHD = () => { const f = $('#film'); return !!f && f.dataset.hd !== '0'; }; // data-hd="0": izvor je 1080p, hd bi bio samo naduvan
-  const kindFor = () => { // uspravno → m; retina / veliki ekran → hd (2560) ako postoji; ostalo → d (1920)
+  const hasHD = () => { const f = $('#film'); return !!f && f.dataset.hd !== '0'; }; // data-hd="0": the source is 1080p, hd would only be upscaled
+  const kindFor = () => { // portrait → m; retina / large screen → hd (2560) if present; otherwise → d (1920)
     const px = Math.max(W.innerWidth, W.innerHeight * 16 / 9) * Math.min(W.devicePixelRatio || 1, 2);
     return isPortrait() ? 'm' : (px > 2300 && !saveData && hasHD() ? 'hd' : 'd');
   };
@@ -154,7 +154,8 @@
       this.el = el;
       this.canvas = $('.film__canvas', el);
       this.ctx = this.canvas.getContext('2d', { alpha: false });
-      this.enabled = !reduce && +el.dataset.frames > 0;
+      // festive mode: no rose film, the background is falling snow (festive.js) → frames are not even downloaded
+      this.enabled = !reduce && +el.dataset.frames > 0 && !html.classList.contains('is-festive');
       this.useBm = hasBitmap;
       this.cur = 0; this.target = 0; this.gen = 0;
       this.onProgress = null; this.onReady = null;
@@ -163,21 +164,21 @@
     pick() {
       this.kind = kindFor();
       this.n = +(this.kind === 'm' ? this.el.dataset.mframes : this.el.dataset.frames) || 0;
-      this.base = this.el.dataset.path + this.kind + '/'; // putanja; this.dir je SMER skrola (1/-1) — ne mešati
+      this.base = this.el.dataset.path + this.kind + '/'; // path; this.dir is the scroll DIRECTION (1/-1) — do not mix them up
       if (this.bm) this.bm.forEach((x) => x && x.close && x.close());
       this.frames = new Array(this.n); this.bm = new Array(this.n); this.pend = new Set(); this.decoding = 0; this.dims = null;
-      // koliko kadrova držimo dekodirano [iza, ispred, paralelno] (memorija: hd ~15 MB, d ~8 MB, m ~6 MB po kadru)
+      // how many frames stay decoded [behind, ahead, parallel] (memory: hd ~15 MB, d ~8 MB, m ~6 MB per frame)
       this.win = this.kind === 'hd' ? [6, 14, 2] : this.kind === 'd' ? [8, 18, 3] : [8, 16, 3];
       this.rect = null; this.loading = null; this.ready = false; this.drawn = ''; this.need = true; this.loaded = 0; this.tries = 0; this.lastProg = 0; this.gen++;
     }
     size() {
       const c = this.canvas, im = this.useBm ? (this.dims && { width: this.dims[0], height: this.dims[1] }) : this.frames.find(Boolean);
       if (!im) return;
-      if (this.kind !== 'm') { // računar: platno = rezolucija kadra, crta se 1:1, ekran skalira (object-fit: cover)
+      if (this.kind !== 'm') { // desktop: canvas = frame resolution, drawn 1:1, the screen scales it (object-fit: cover)
         if (c.width !== dimW(im) || c.height !== dimH(im)) { c.width = dimW(im); c.height = dimH(im); this.need = true; }
         return;
       }
-      // telefon: platno = ekran, kadar blago odzumiran sa mekim pretapanjem gore/dole
+      // phone: canvas = screen, frame slightly zoomed out with a soft fade top/bottom
       const dpr = Math.min(W.devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
       if (w !== c.width || Math.abs(h - c.height) > 140 * dpr || !c.height) {
         c.width = w; c.height = h; this.ctx.imageSmoothingEnabled = true; this.ctx.imageSmoothingQuality = 'high'; this.need = true; this.rect = null;
@@ -194,7 +195,7 @@
       if (!this.rect) this.layout(im);
       const R = this.rect; this.ctx.drawImage(im, R.x, R.y, R.w, R.h);
     }
-    fades() { // telefon: kadar se meko pretapa u pozadinu gore i dole (prelaz se pravi jednom po veličini platna)
+    fades() { // phone: the frame fades softly into the background top and bottom (gradient built once per canvas size)
       const R = this.rect; if (this.kind !== 'm' || !R || R.h >= R.ch) return;
       if (!R.fx) {
         const o = d.createElement('canvas'); o.width = R.cw; o.height = R.ch;
@@ -212,17 +213,17 @@
       const gen = this.gen;
       const url = this.base + String(i).padStart(4, '0') + '.webp?v=' + (this.el.dataset.ver || '1');
       const got = () => { this.loaded++; this.lastProg = performance.now(); if (this.onProgress) this.onProgress(this.loaded); };
-      if (!this.useBm) { // stari browseri: običan Image
+      if (!this.useBm) { // old browsers: plain Image
         return new Promise((res) => {
           const im = new Image(); im.decoding = 'async';
           im.onload = () => { if (gen === this.gen) { this.frames[i] = im; got(); if (!this.ready && i === 0) this.show(); } res(); };
           im.onerror = () => res(); im.src = url;
         });
       }
-      const opt = W.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : undefined; // zaglavljen kadar ne blokira ostale
+      const opt = W.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : undefined; // a stuck frame does not block the others
       return fetch(url, opt).then((r) => (r.ok ? r.blob() : null)).then(async (bl) => {
         if (!bl || gen !== this.gen) return;
-        this.frames[i] = bl; got(); // sirovi WebP; dekodira se tek kad zatreba, u pozadini
+        this.frames[i] = bl; got(); // raw WebP; decoded only when needed, in the background
         if (i === 0 && !this.ready) {
           const b = await createImageBitmap(bl);
           if (gen !== this.gen) { b.close(); return; }
@@ -230,7 +231,7 @@
         }
       }).catch(() => {});
     }
-    load() { // grubo → fino: prvo svaki 16. kadar (ceo film odmah "prohodan"), pa sve gušće
+    load() { // coarse → fine: every 16th frame first (the whole film is scrubbable at once), then denser
       if (!this.enabled) return Promise.resolve();
       if (this.loading) return this.loading;
       const n = this.n, seen = new Set([0, n - 1]), order = [0, n - 1];
@@ -240,18 +241,18 @@
       const worker = async () => { while (k < order.length && gen === this.gen) { const i = order[k++]; if (!this.frames[i]) await this.img(i); } };
       this.loading = Promise.all(Array.from({ length: 6 }, worker)).then(() => {
         if (gen !== this.gen) return;
-        this.loading = null; // ako je neki kadar pao (mreža), ponovi samo one koji fale
+        this.loading = null; // if a frame failed (network), retry only the missing ones
         if (this.missing() && ++this.tries < 4) setTimeout(() => { if (gen === this.gen) this.load(); }, 1500);
       });
       return this.loading;
     }
     missing() { let m = 0; for (let i = 0; i < this.n; i++) if (!this.frames[i]) m++; return m; }
-    kick() { // čuvar: ako učitavanje stoji (spor internet, tab bio sakriven), nastavi
+    kick() { // watchdog: if loading stalls (slow network, hidden tab), resume
       if (!this.enabled || d.hidden || !this.missing()) return;
       if (performance.now() - (this.lastProg || 0) > 5000) { this.loading = null; this.load(); }
     }
     show() { this.ready = true; this.need = true; this.size(); this.draw(this.cur); this.el.classList.add('is-live'); if (this.onReady) this.onReady(); }
-    prefetch(i, dir) { // dekodira kadrove van glavne niti u smeru skrola; daleke oslobađa
+    prefetch(i, dir) { // decodes frames off the main thread in the scroll direction; frees distant ones
       if (!this.useBm) return;
       const [back, ahead, par] = this.win, lo = i - (dir > 0 ? back : ahead), hi = i + (dir > 0 ? ahead : back);
       for (let j = 0; j < this.n; j++) if (this.bm[j] && (j < lo - 2 || j > hi + 2)) { this.bm[j].close(); this.bm[j] = null; }
@@ -270,13 +271,13 @@
     }
     src2(j) { return (this.useBm && this.bm[j]) || null; }
     draw(pos) {
-      // pos je razlomljen: kadar i + pretapanje u i+1 srazmerno položaju → izgleda kao pravi video
+      // pos is fractional: frame i + cross-fade into i+1 by the remainder → looks like real video
       let i = clamp(Math.floor(pos), 0, this.n - 1), f = pos - i;
       const dir = pos > (this.lastPos ?? pos) ? 1 : pos < (this.lastPos ?? pos) ? -1 : (this.dir || 1);
       this.dir = dir; this.lastPos = pos; this.center = i;
       this.prefetch(i, dir);
       let a = this.src2(i);
-      if (!a) { // kadar još nije dekodiran: najbliži spreman (bez zastoja), film sustiže
+      if (!a) { // frame not decoded yet: nearest ready one (no stall), the film catches up
         for (let q = 1; q < this.n && !a; q++) { a = this.src2(i - q * dir) || this.src2(i + q * dir); if (a) { i = this.bm.indexOf(a); f = 0; } }
         if (!a) {
           if (this.useBm) { if (this.drawn !== '' && !this.need) return; const k = this.bm.findIndex(Boolean); if (k < 0) return; a = this.bm[k]; i = k; f = 0; }
@@ -302,7 +303,7 @@
       if (!this.ready) return;
       const target = clamp(this.target, 0, this.n - 1);
       if (Math.abs(target - this.cur) < .01 && !this.need) return;
-      this.cur += (target - this.cur) * .2; // meko praćenje skrola
+      this.cur += (target - this.cur) * .2; // soft scroll follow
       if (Math.abs(target - this.cur) < .01) this.cur = target;
       this.draw(this.cur);
     }
@@ -315,7 +316,7 @@
     d.addEventListener('visibilitychange', () => { if (!d.hidden) film.kick(); });
   }
 
-  // ---------- sidra: ključni kadar + zatamnjenje + naziv poglavlja po sekcijama ----------
+  // ---------- anchors: key frame + darkening + chapter name per section ----------
   const dimEl = $('#filmDim'), chapEl = $('#filmChap'), progEl = $('#filmProg');
   let anchors = [], filmEnd = 1, chapNow = '', dimNow = -1, chapT;
   const docTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
@@ -346,11 +347,11 @@
     if (!filmEl) return;
     const vh = innerHeight, top = docTop(filmEl), fmax = (+filmEl.dataset.frames || 240) - 1;
     filmEnd = Math.max(1, top + filmEl.offsetHeight - vh);
-    const L = $$('[data-frame]', filmEl).map((el) => ({
+    const L = $$('[data-frame]', filmEl).filter((el) => el.offsetHeight > 0).map((el) => ({ // hidden sections (festive variants) carry no anchor
       y: clamp(docTop(el) + el.offsetHeight / 2 - vh / 2, 0, filmEnd),
       f: +el.dataset.frame / fmax,
       dim: el.dataset.dim != null ? +el.dataset.dim : .3,
-      chap: el.dataset.chap || '',
+      chap: (html.classList.contains('is-festive') && el.dataset.chapFestive) || el.dataset.chap || '',
     })).sort((a, b) => a.y - b.y);
     if (!L.length) return;
     const last = L[L.length - 1];
@@ -366,13 +367,13 @@
   addEventListener('resize', () => {
     if (film) film.size();
     clearTimeout(rzT);
-    rzT = setTimeout(() => { // promena orijentacije / veličine → možda druga sekvenca
+    rzT = setTimeout(() => { // orientation / size change → maybe another sequence
       if (innerWidth === lastW) return; lastW = innerWidth;
       if (film && film.enabled && kindFor() !== film.kind) { film.pick(); film.el.classList.remove('is-live'); film.load(); }
     }, 350);
   });
 
-  // ---------- loader: pravi napredak prvog prolaza kroz film ----------
+  // ---------- loader: real progress of the first pass through the film ----------
   const loader = $('#loader'), lBar = $('#loaderBar'), lNum = $('#loaderNum');
   const t0 = performance.now(); let lDone = false;
   const NEED = film && film.enabled ? Math.ceil(film.n / 16) + 1 : 0;
@@ -388,9 +389,9 @@
   } else finishLoader();
   setTimeout(finishLoader, 4000);
 
-  // ---------- animacije ----------
+  // ---------- animations ----------
   const showAll = () => {
-    $$('[data-panel],[data-reveal],[data-stagger]>*,.hero__title .w,.hero__kick,.hero__meta,.hero__badge,.hero__scroll,.interlude__t .ln,.interlude__s,.statement__k,.statement__sign,.ga')
+    $$('[data-panel],[data-reveal],[data-stagger]>*,.hero__title .w,.hero__greet,.hero__kick,.hero__meta,.hero__badge,.hero__scroll,.interlude__t .ln,.interlude__s,.statement__k,.statement__sign,.ga')
       .forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; el.style.clipPath = 'none'; });
     words.forEach((w) => { w.style.opacity = 1; });
     const b = $('.hero__badge [data-count]'); if (b) b.textContent = b.dataset.count;
@@ -400,7 +401,7 @@
     if (!G || reduce) { showAll(); return; }
     G.timeline()
       .to('.hero__title .w', { y: 0, duration: 1.3, ease: 'expo.out', stagger: .09 })
-      .to('.hero__kick, .hero__meta, .hero__badge, .hero__scroll', { opacity: 1, duration: 1.1, ease: 'power2.out', stagger: .08 }, '-=.95');
+      .to('.hero__greet, .hero__kick, .hero__meta, .hero__badge, .hero__scroll', { opacity: 1, duration: 1.1, ease: 'power2.out', stagger: .08 }, '-=.95');
     const b = $('.hero__badge [data-count]');
     if (b) { const o = { v: 0 }; G.to(o, { v: +b.dataset.count, duration: 1.8, delay: .55, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(o.v); } }); }
   }
@@ -409,9 +410,9 @@
     const G = W.gsap, ST = W.ScrollTrigger, L = W.Lenis;
     if (!G || !ST || reduce) { showAll(); measure(); return; }
     G.registerPlugin(ST);
-    ST.config({ ignoreMobileResize: true }); // bez skokova kad se sakrije traka adrese na telefonu
+    ST.config({ ignoreMobileResize: true }); // no jumps when the phone address bar hides
 
-    if (L && !touch) { // glatki skrol za miš/touchpad; telefon ostaje nativan
+    if (L && !touch) { // smooth scroll for mouse/touchpad; phones stay native
       lenis = new L({ lerp: .1, wheelMultiplier: .9 });
       W.__lenis = lenis;
       lenis.on('scroll', ST.update);
@@ -420,16 +421,16 @@
     }
     if (film) G.ticker.add(() => film.tick());
 
-    // hero se rastapa u film
+    // the hero melts into the film
     G.to('.hero__inner', { yPercent: -16, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.ch--hero', start: 'top top', end: 'bottom top', scrub: .4 } });
     G.to('.hero__side', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.ch--hero', start: 'top top', end: '45% top', scrub: .4 } });
 
-    // paneli izranjaju iz filma, sadržaj za njima
+    // panels rise out of the film, content follows
     $$('[data-panel]').forEach((p) => G.to(p, { opacity: 1, y: 0, scale: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 92%', once: true } }));
     $$('[data-reveal]').forEach((el) => G.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: .1, scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
     $$('[data-stagger]').forEach((el) => G.to(el.children, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .06, delay: .15, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
 
-    // citat zakačen: reči se pale dok kap pada i udara iza njih
+    // pinned quote: words light up while the drop falls and lands behind them
     if (words.length) {
       G.timeline({ scrollTrigger: { trigger: '.ch--statement', start: 'top 55%', end: 'bottom 80%', scrub: .6 } })
         .to('.statement__k', { opacity: 1, duration: .15 })
@@ -437,7 +438,7 @@
         .to('.statement__sign', { opacity: 1, duration: .2 });
     }
 
-    // interludiji: tekst ulazi i odlazi sa skrolom, film je glavni
+    // interludes: text enters and leaves with the scroll, the film leads
     $$('.ch--interlude').forEach((ch) => {
       const kids = $$('.ln, .interlude__s', ch);
       G.timeline({ scrollTrigger: { trigger: ch, start: 'top 80%', end: 'bottom 20%', scrub: .5 } })
@@ -446,17 +447,17 @@
         .to(kids, { opacity: 0, y: -50, stagger: .05, ease: 'power2.in', duration: .3 });
     });
 
-    // portret: blaga paralaksa
+    // portrait: gentle parallax
     const pimg = $('.portrait img');
     if (pimg) G.fromTo(pimg, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: '.portrait', start: 'top bottom', end: 'bottom top', scrub: .5 } });
 
-    // galerija: slike se otvaraju
+    // gallery: images reveal
     ST.batch('.ga', {
       start: 'top 92%', once: true,
       onEnter: (b) => G.fromTo(b, { opacity: 0, clipPath: 'inset(14% 14% 14% 14% round 8px)' }, { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.3, ease: 'expo.out', stagger: .09 }),
     });
 
-    // trake: teku same, ubrzaju se sa brzinom skrola; rade samo kad su na ekranu
+    // marquees: run on their own, speed up with scroll velocity; only while on screen
     let vel = 0;
     ST.create({ start: 0, end: 'max', onUpdate: (s) => { vel = s.getVelocity(); } });
     const mq = $$('[data-marquee]').map((el) => ({ el, x: 0, per: 0, vis: false, base: el.classList.contains('offer__deco') ? .45 : .55 }));
@@ -474,7 +475,7 @@
       }
     });
 
-    // Instagram feed (assets/instagram.js) zameni statične slike posle učitavanja → preračunaj pozicije
+    // the Instagram feed (assets/instagram.js) replaces the static images after load → recompute positions
     const grid = $('#galerija .gallery__grid');
     if (grid && 'MutationObserver' in W) new MutationObserver(refreshSoon).observe(grid, { childList: true });
 
@@ -485,10 +486,10 @@
   }
   start();
 
-  // ---------- dijagnostika: ?debug ----------
+  // ---------- diagnostics: ?debug ----------
   if (/[?&]debug/.test(location.search) && film) {
     W.__film = film;
-    // test u skrivenom panelu (rAF stoji): pomeri skrol, pa ručno "otkucaj" film i GSAP
+    // test in a hidden pane (rAF paused): move the scroll, then tick the film and GSAP by hand
     W.__seek = async (y, ticks = 90) => {
       if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else W.scrollTo(0, y);
       for (let i = 0; i < ticks; i++) { filmScroll(); if (W.gsap) W.gsap.ticker.tick(); film.tick(); await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); }

@@ -40,7 +40,7 @@ em{font-style:italic;color:var(--clay)}
 .head.stuck{background:rgba(20,10,16,.76);padding:.72rem var(--pad);box-shadow:0 1px 0 rgba(236,228,215,.07)}
 @media (hover:hover){.head.stuck{-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}}
 .head.hidden{transform:translateY(-110%)}
-@supports (padding:max(0px)){ /* iPhone: šiška u landscape-u i donja traka */
+@supports (padding:max(0px)){ /* iPhone: notch in landscape and the home bar */
   .head{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right));padding-top:max(1.1rem,env(safe-area-inset-top))}
   .head.stuck{padding-top:max(.72rem,env(safe-area-inset-top))}
   .film__hud{bottom:max(20px,env(safe-area-inset-bottom));left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))}
@@ -66,7 +66,7 @@ em{font-style:italic;color:var(--clay)}
 .menu__nav a i{font-style:normal;font-size:.9rem;color:var(--clay);margin-right:.5rem;font-family:var(--sans)}
 .menu__foot{margin-top:2.5rem;display:flex;flex-direction:column;gap:.3rem;color:var(--rose);font-size:.9rem}
 
-/* ---------- FILM (sticky iza celog sajta) ---------- */
+/* ---------- FILM (sticky behind the whole site) ---------- */
 .film{position:relative}
 .film__stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--bg);contain:strict;z-index:0}
 .film__poster,.film__canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -86,7 +86,7 @@ em{font-style:italic;color:var(--clay)}
 .film__line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--clay),var(--rose));transform:scaleX(0);transform-origin:left}
 .film__flow{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh}
 
-/* poglavlja: razmak između njih je "disanje" filma */
+/* chapters: the space between them is the film "breathing" */
 .ch{position:relative;padding:15vh clamp(.7rem,2.6vw,2.6rem)}
 
 /* ---------- HERO ---------- */
@@ -124,12 +124,12 @@ em{font-style:italic;color:var(--clay)}
 .link-arw i{transition:transform .4s var(--ease)}
 .link-arw:hover i{transform:translate(3px,3px)}
 
-/* ---------- MARQUEE traka ---------- */
+/* ---------- MARQUEE ---------- */
 .strip{position:relative;z-index:1;overflow:hidden;padding:1rem 0;background:rgba(20,10,16,.62);border-block:1px solid rgba(236,228,215,.08)}
 .strip__row{display:flex;gap:2rem;white-space:nowrap;width:max-content;font-family:var(--serif);font-size:1.3rem;font-style:italic;color:var(--paper2)}
 .strip__row b{color:var(--clay);font-style:normal}
 
-/* ---------- PANELI (svetli / tamni / vino) ---------- */
+/* ---------- PANELS (light / dark / wine) ---------- */
 .panel{--fg:var(--ink);--muted:#6a5e66;--line:rgba(27,18,22,.13);--accent:var(--clay);
   position:relative;max-width:var(--maxw);margin:0 auto;padding:clamp(2.2rem,6vw,5.5rem) clamp(1.3rem,5vw,5rem);
   background:rgba(246,239,230,.985);color:var(--fg);border-radius:clamp(18px,2.4vw,32px);box-shadow:0 50px 120px -50px rgba(0,0,0,.6)}
@@ -142,7 +142,7 @@ em{font-style:italic;color:var(--clay)}
 .sec-title,.about__title,.offer__title{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.015em}
 .sec-title{font-size:clamp(2.4rem,6vw,5rem)}
 
-/* ---------- O NAMA ---------- */
+/* ---------- ABOUT ---------- */
 .about__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .portrait{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/5;background:var(--wine)}
 .portrait img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
@@ -154,7 +154,7 @@ em{font-style:italic;color:var(--clay)}
 .about__facts li{display:flex;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line);font-size:.95rem}
 .about__facts li span{color:var(--accent);font-size:.7rem;letter-spacing:.1em;flex:0 0 34px;padding-top:.2em}
 
-/* ---------- FILOZOFIJA: citat zakačen dok film teče ---------- */
+/* ---------- PHILOSOPHY: quote pinned while the film runs ---------- */
 .ch--statement{height:220vh;height:220svh;padding:0}
 .statement__pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:0 var(--pad);text-align:center}
 .statement__in{position:relative;max-width:1100px}
@@ -164,7 +164,7 @@ em{font-style:italic;color:var(--clay)}
 .statement__text{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.6vw,4.1rem);line-height:1.18;letter-spacing:-.01em;color:#fff;max-width:22ch;margin:0 auto;text-shadow:0 2px 30px rgba(14,7,11,.4)}
 .statement__sign{display:block;margin-top:2rem;color:var(--rose);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
 
-/* ---------- INTERLUDIJ ---------- */
+/* ---------- INTERLUDE ---------- */
 .ch--interlude{min-height:125vh;min-height:125svh;display:grid;place-items:center;text-align:center;padding:10vh var(--pad)}
 .interlude__t{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,10vw,8.6rem);line-height:.98;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 44px rgba(14,7,11,.4)}
 .interlude__t .ln{display:inline-block}
@@ -179,7 +179,7 @@ em{font-style:italic;color:var(--clay)}
   background:radial-gradient(closest-side,rgba(14,7,11,.42),rgba(14,7,11,.12) 62%,transparent)}
 .interlude__s{margin-top:1.6rem;color:#fff;text-shadow:0 1px 14px rgba(14,7,11,.75),0 0 2px rgba(14,7,11,.5)}
 
-/* ---------- TRETMANI ---------- */
+/* ---------- TREATMENTS ---------- */
 .work__list{list-style:none}
 .row{position:relative;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1.4rem;padding:clamp(1.1rem,2.4vw,1.8rem) 0;border-top:1px solid var(--line);cursor:pointer;transition:padding-left .5s var(--ease)}
 .row:last-child{border-bottom:1px solid var(--line)}
@@ -193,9 +193,9 @@ em{font-style:italic;color:var(--clay)}
 .work__peek.on{opacity:1}
 .work__peek img{width:100%;height:100%;object-fit:cover}
 
-/* ---------- GALERIJA ---------- */
+/* ---------- GALLERY ---------- */
 .gallery__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
-.ga__lnk{position:absolute;inset:0;z-index:3} /* Instagram objava: ceo kvadrat je link */
+.ga__lnk{position:absolute;inset:0;z-index:3} /* Instagram post: the whole square is a link */
 .js .ga.is-in{opacity:1;clip-path:inset(0% 0% 0% 0% round 8px);transition:opacity 1s var(--ease),clip-path 1.3s var(--ease)}
 .ga{position:relative;overflow:hidden;background:var(--wine);aspect-ratio:4/5;border-radius:8px}
 .ga img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.02);transition:transform 1.2s var(--ease)}
@@ -205,7 +205,7 @@ em{font-style:italic;color:var(--clay)}
 .ga:hover::after{opacity:1}
 .ga:hover figcaption{opacity:1;transform:none}
 
-/* ---------- PONUDA ---------- */
+/* ---------- OFFER ---------- */
 .offer{padding-bottom:clamp(5.5rem,13vw,10rem)}
 .offer__inner{position:relative;z-index:2}
 .offer__title{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:1.4rem}
@@ -213,7 +213,7 @@ em{font-style:italic;color:var(--clay)}
 .offer__desc{max-width:50ch;margin:0 auto 2rem;color:var(--muted)}
 .offer__deco{position:absolute;bottom:-.12em;left:0;display:flex;white-space:nowrap;width:max-content;font-family:var(--serif);font-style:italic;font-size:clamp(4rem,14vw,11rem);color:rgba(216,178,166,.08);pointer-events:none}
 
-/* ---------- CENOVNIK ---------- */
+/* ---------- PRICE LIST ---------- */
 .price__filter{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
 .price__f{background:none;border:1px solid var(--line);color:var(--fg);padding:.55rem 1.1rem;border-radius:40px;cursor:pointer;transition:.3s}
 .price__f.is-on,.price__f:hover{background:var(--fg);color:var(--paper2);border-color:var(--fg)}
@@ -227,7 +227,7 @@ em{font-style:italic;color:var(--clay)}
 .pr--always .pr__v{color:var(--fg)}
 .price__note{margin-top:1.4rem;color:var(--muted);font-size:.78rem;letter-spacing:.04em}
 
-/* ---------- PITANJA ---------- */
+/* ---------- FAQ ---------- */
 .qa{border-top:1px solid var(--line)}
 .qa:last-child{border-bottom:1px solid var(--line)}
 .qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem 0;font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.5rem)}
@@ -240,7 +240,7 @@ em{font-style:italic;color:var(--clay)}
 .qa__a{overflow:hidden}
 .qa__a p{color:var(--muted);padding-bottom:1.4rem;max-width:62ch}
 
-/* ---------- KONTAKT ---------- */
+/* ---------- CONTACT ---------- */
 .contact__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}
 .contact__lead{color:var(--muted);max-width:40ch;margin:1.2rem 0 2rem}
 .contact__info{list-style:none;display:grid;gap:.4rem}
@@ -272,7 +272,7 @@ em{font-style:italic;color:var(--clay)}
 .foot__col a:hover{color:var(--clay)}
 .foot__base{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:var(--maxw);margin:0 auto;padding-top:1.4rem;border-top:1px solid rgba(246,239,230,.12);color:var(--mute);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
 
-/* ---------- POČETNA STANJA ANIMACIJA (samo uz JS; bez JS sve je vidljivo) ---------- */
+/* ---------- ANIMATION START STATES (only with JS; without JS everything is visible) ---------- */
 .js [data-panel]{opacity:0;transform:translateY(70px) scale(.965)}
 .js [data-reveal]{opacity:0;transform:translateY(26px)}
 .js [data-stagger]>*{opacity:0;transform:translateY(22px)}
@@ -310,7 +310,7 @@ em{font-style:italic;color:var(--clay)}
   .ch--interlude.is-left .interlude__in{max-width:100%}
 }
 
-@media(max-width:380px){.head__cta{display:none}} /* 360px Android: ime + burger, „Zakažite" je u heroju i meniju */
+@media(max-width:380px){.head__cta{display:none}} /* 360px Android: name + burger, the booking button lives in the hero and the menu */
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.01ms!important}
@@ -318,3 +318,150 @@ em{font-style:italic;color:var(--clay)}
   .js .interlude__t .ln,.js .interlude__s,.js .statement__k,.js .statement__sign,.js .ga{opacity:1!important;transform:none!important;clip-path:none!important}
   .js .statement__text .wd{opacity:1!important}
 }
+
+/* ============================================================
+   FESTIVE MODE (New Year) — html.is-festive, set in <head>:
+   on from Dec 1 to Jan 15, force with ?festive=1 / ?festive=0
+   ============================================================ */
+:root{--gold:#e7c88d;--gold-deep:#b98a45;--gold-light:#f7e6bd}
+html:not(.is-festive) .festive-only{display:none!important}
+.is-festive .festive-hide{display:none!important}
+
+/* snow + gold dust: canvas inside the sticky film stage, so it never sits over panels */
+.film__snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* gold text: slow champagne sweep */
+@keyframes goldSweep{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.is-festive .hero__title .w.it,
+.is-festive .gold{
+  background:linear-gradient(100deg,var(--gold-deep) 0%,var(--gold-light) 28%,var(--gold) 46%,#fff4d6 54%,var(--gold) 64%,var(--gold-deep) 100%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:goldSweep 9s ease-in-out infinite;padding-right:.08em}
+
+/* loader */
+.loader__greet{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,2.4vw,1.15rem);color:var(--gold);margin-top:-.6rem}
+
+/* hero greeting */
+.hero__greet{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 1.1rem;font-family:var(--serif);font-style:italic;
+  font-size:clamp(1rem,1.7vw,1.35rem);color:var(--gold-light);text-shadow:0 1px 18px rgba(14,7,11,.45)}
+.hero__greet i{font-style:normal;font-size:.7em;color:var(--gold)}
+.js .hero__greet{opacity:0}
+
+/* gold details on the film chapters */
+.is-festive .hero__kick,.is-festive .statement__k,.is-festive .film__chap b{color:var(--gold)}
+.is-festive .strip__row b{color:var(--gold)}
+.is-festive .foot__row{color:rgba(231,200,141,.16)}
+.is-festive .film__line i{background:linear-gradient(90deg,var(--gold-deep),var(--gold-light))}
+.is-festive .interlude__t em{color:var(--gold-light)}
+
+/* offer panel: thin gold frame */
+.is-festive .panel--wine{box-shadow:inset 0 0 0 1px rgba(231,200,141,.28),0 50px 120px -50px rgba(0,0,0,.6)}
+.is-festive .panel--wine .idx,.is-festive .offer__title em{color:var(--gold)}
+
+@media(prefers-reduced-motion:reduce){
+  .js .hero__greet{opacity:1!important}
+  .is-festive .hero__title .w.it,.is-festive .gold{animation:none}
+}
+@media(max-width:760px){ /* phone: the greeting sits over the bright drop → glass pill for legibility */
+  .hero__greet{padding:.42rem .9rem;border-radius:40px;border:1px solid rgba(231,200,141,.32);font-size:.95rem;
+    background:rgba(20,10,16,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+
+/* hero: gold link to the deal */
+.link-arw--gold{color:var(--gold-light);border-bottom-color:rgba(231,200,141,.6)}
+.link-arw--gold i{font-style:normal;color:var(--gold)}
+
+/* ---------- NEW YEAR DEAL: ornaments on gold strings ---------- */
+.ch--deal{padding:12vh var(--pad) 14vh}
+.deal{max-width:1180px;margin:0 auto;text-align:center}
+.deal__head{position:relative;margin-bottom:clamp(1rem,3vw,2rem)}
+.deal__head::before{content:"";position:absolute;left:50%;top:50%;width:120%;height:150%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(14,7,11,.6),rgba(14,7,11,.2) 62%,transparent)}
+.deal__idx{color:var(--gold);margin-bottom:1.2rem}
+.deal__title{display:flex;flex-direction:column;align-items:center;line-height:.9;font-weight:400}
+.deal__caps{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--paper2);
+  font-size:clamp(2rem,5.4vw,4.4rem);text-shadow:0 2px 30px rgba(14,7,11,.5)}
+.deal__script{font-family:'Great Vibes',var(--serif);font-size:clamp(4.2rem,11vw,9rem);line-height:1;margin-top:.04em;padding:0 .15em .1em;
+  background:linear-gradient(180deg,#ff7a74 0%,#e3333d 38%,#a90f1a 72%,#7a0811 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(214,40,52,.5))}
+.deal__lead{max-width:44ch;margin:.6rem auto 0;color:rgba(246,239,230,.88);text-shadow:0 1px 14px rgba(14,7,11,.6)}
+.deal__note{margin-top:clamp(1.6rem,4vw,3rem);font-size:.78rem;letter-spacing:.04em;color:rgba(246,239,230,.66)}
+
+.orn{--d:clamp(150px,16vw,214px);--len:60px;--amp:1.6deg;--dur:5.2s;--delay:0s;
+  display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:ornSway var(--dur) ease-in-out var(--delay) infinite alternate}
+@keyframes ornSway{from{transform:rotate(calc(var(--amp) * -1))}to{transform:rotate(var(--amp))}}
+/* gold bead chain */
+.orn__string{width:4px;height:var(--len);background:radial-gradient(circle,#fff4cf 0 .55px,#e2bd70 1.1px,#9a6d2c 1.7px,rgba(122,84,32,0) 1.95px) 50% 0/4px 4.6px repeat-y;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%);mask-image:linear-gradient(180deg,transparent,#000 26%)}
+/* the ornament itself is a rendered image (animated-src/ornament); the button is its round hit area, the text stays real text */
+.orn__ball{position:relative;width:var(--d);aspect-ratio:1;margin-top:calc(var(--d) * .12);border:0;padding:0;border-radius:50%;cursor:pointer;color:#fff6ea;background:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .5s var(--ease)}
+.orn__ball::before{content:"";position:absolute;inset:-18%;border-radius:50%;z-index:-1;pointer-events:none;opacity:.8;transition:opacity .5s var(--ease);
+  background:radial-gradient(closest-side,rgba(236,150,96,.28),rgba(200,34,48,.16) 58%,rgba(200,34,48,0))}
+.orn__img{position:absolute;left:-2%;top:-30%;width:104%;max-width:none;height:auto;pointer-events:none;user-select:none}
+.orn__body{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:15%;
+  text-shadow:0 1px 2px rgba(70,0,10,.55),0 2px 14px rgba(70,0,10,.7)}
+.orn__name{font-family:var(--serif);font-weight:500;font-size:calc(var(--d) * .118);line-height:1.02;letter-spacing:.005em}
+.orn__size{font-family:var(--serif);font-size:calc(var(--d) * .072);opacity:.95;margin-top:.12em}
+.orn__rule{width:50%;height:1px;margin:.55em 0 .4em;background:linear-gradient(90deg,transparent,rgba(247,226,180,.95),transparent);box-shadow:0 0 6px rgba(255,214,150,.45)}
+.orn__price{font-family:var(--serif);font-weight:600;font-size:calc(var(--d) * .17);line-height:1;font-variant-numeric:lining-nums}
+.orn__cur{font-family:var(--serif);font-size:calc(var(--d) * .08);letter-spacing:.06em;margin-top:.14em}
+.orn__was{margin-top:.75rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,239,230,.62);text-shadow:0 1px 10px rgba(14,7,11,.7)}
+@media (hover:hover){.orn__ball:hover{transform:scale(1.04)}.orn__ball:hover::before{opacity:1}}
+.orn__ball:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+
+/* price list: New Year prices */
+.pr__was{font-weight:400;color:var(--muted);opacity:.7;margin-right:.3rem}
+.pr__deal{color:#b3131d}
+.pr__b--deal{background:#b3131d;color:#fff4ea}
+.price__f--deal{border-color:rgba(179,19,29,.45);color:#b3131d}
+.price__f--deal.is-on,.price__f--deal:hover{background:#b3131d;border-color:#b3131d;color:#fff}
+
+@media(max-width:760px){
+  .ch--deal{padding:10vh .9rem 11vh}
+}
+@media(prefers-reduced-motion:reduce){.orn{animation:none}}
+
+.is-festive #rezultati .interlude__in::before{background:radial-gradient(closest-side,rgba(14,7,11,.62),rgba(14,7,11,.28) 60%,transparent)}
+
+/* ---------- deal layout (as on the client's poster): 3 big package ornaments on top,
+   2 smaller ones hanging lower in the gaps between them. Both lists share one grid cell,
+   so the small ornaments' strings run up behind the big ones. ---------- */
+.deal{--pkgD:clamp(220px,23vw,300px);--orbD:clamp(140px,13.5vw,178px);--pkgLen:44px}
+.deal__hang{display:grid;max-width:1060px;margin:0 auto}
+.deal__pkgs,.deal__tree{grid-area:1/1;list-style:none;display:grid;align-items:start}
+.deal__pkgs{position:relative;z-index:2;grid-template-columns:repeat(3,1fr);pointer-events:none}
+.deal__pkgs .orn{pointer-events:none}.deal__pkgs .orn__ball{pointer-events:auto}
+.orn--pkg{--d:var(--pkgD);--amp:1.1deg;--dur:6.4s}
+.orn--pkg .orn__ball::before{inset:-24%;opacity:1;background:radial-gradient(closest-side,rgba(240,170,104,.36),rgba(206,40,54,.2) 56%,rgba(206,40,54,0))}
+.orn--1{--len:var(--pkgLen);--delay:-1.4s}
+.orn--2{--len:calc(var(--pkgLen) + 14px);--delay:-3.6s}
+.orn--3{--len:var(--pkgLen);--delay:-.6s}
+.deal__tree{position:relative;z-index:1;grid-template-columns:repeat(6,1fr)}
+/* small ball centre sits ~.64 of a big ball below the big centres: clear of both neighbours */
+.deal__tree .orn{--d:var(--orbD);--len:calc(var(--pkgLen) + 14px + var(--pkgD) * 1.34 - var(--d) * .62 + var(--drop, 0px))}
+.orn--4{grid-column:2/4;--drop:0px;--dur:6s;--delay:-2.2s}
+.orn--5{grid-column:4/6;--drop:16px;--dur:5.8s;--delay:-4.1s}
+@media(max-width:760px){
+  .deal{--pkgD:clamp(206px,60vw,244px);--orbD:clamp(140px,42vw,168px)}
+  .deal__hang{display:block}
+  .deal__pkgs{grid-template-columns:1fr}
+  .orn--1{justify-self:start;--len:24px}
+  .orn--2{justify-self:end;--len:26px;margin-top:12px}
+  .orn--3{justify-self:start;--len:26px;margin-top:12px}
+  /* zigzag continues: Aquashine tucks in on the right beside Botoks, Lola hangs below on the left */
+  .deal__tree{grid-template-columns:1fr 1fr}
+  .deal__tree .orn--4{grid-column:2;grid-row:1;justify-self:end;--len:30px;margin-top:calc(var(--pkgD) * -.62)}
+  .deal__tree .orn--5{grid-column:1;grid-row:1;justify-self:start;--len:30px}
+}
+
+/* festive background: no rose film — a deep winter night with warm out-of-focus lights; the snow is drawn by festive.js */
+.is-festive .film__poster,.is-festive .film__canvas{display:none}
+.is-festive .film__stage{background:
+  radial-gradient(60% 45% at 78% 22%,rgba(190,110,60,.22),transparent 70%),
+  radial-gradient(55% 50% at 12% 78%,rgba(150,30,45,.22),transparent 70%),
+  radial-gradient(120% 90% at 50% 40%,#22121a 0%,#160b11 55%,#0d070a 100%)}
+/* no rose on the right in festive mode → the closing greeting is centered */
+.is-festive .ch--interlude.is-left{justify-items:center;text-align:center}
+.is-festive .ch--interlude.is-left .interlude__in{max-width:100%;margin-left:0}
+.is-festive .ch--interlude.is-left .interlude__in::before{left:50%}
